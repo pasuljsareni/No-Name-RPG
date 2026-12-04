@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+public enum damageTypes
+{ physical, magic, poison }
+
+abstract class Item
+{
+    public int Id { get; }
+    public string Name { get; }
+    public string Desc { get; }
+    public double Weight { get; }
+    public int Value { get; }
+
+    public Item(int id, string name, string desc, double weight, int value)
+    {
+        Id = id;
+        Name = name;
+        Desc = desc;
+        Weight = weight;
+        Value = value;
+    }
+}
+
+class Inventory<T> where T : Item
+{
+    private List<T> Items = new List<T>();
+    public double MaxWeight { get; }
+
+    public Inventory(double maxWeight)
+    {
+        MaxWeight = maxWeight;
+    }
+
+    public double CurrentWeight()
+    { return Items.Sum(item => item.Weight); }
+
+    public bool Add(T item)
+    {
+        bool canAdd = CurrentWeight() + item.Weight <= MaxWeight;
+
+        if (canAdd) Items.Add(item);
+
+        return canAdd;
+    }
+
+    public bool Remove(int id)
+    { return Items.RemoveAll(item => item.Id == id) > 0; }
+
+    public List<T> FilterByType<U>() where U : T
+    { return Items.OfType<U>().Cast<T>().ToList(); }
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        return Items.GetEnumerator();
+    }
+}
