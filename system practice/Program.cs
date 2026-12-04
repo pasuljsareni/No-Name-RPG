@@ -94,6 +94,7 @@ class Program
                         potionToUse = groupedPotions[choice - 1].First();
                     }
 
+
                     player.UsePotion(potionToUse.Id);
                     Console.WriteLine($"Used {potionToUse.Name}. Current HP: {player.CurrentHP}/{player.MaxHP}");
                 }
