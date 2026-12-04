@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Text;
 
 class Program
@@ -54,14 +55,45 @@ class Program
                 else if (input == "2")
                 {
                     var potions = player.PlayerInventory.FilterByType<Potion>();
+
                     if (potions.Count == 0)
                     {
                         Console.WriteLine("No potions left!");
                         continue;
                     }
 
-                    
-                    Potion potionToUse = (Potion)potions[0];
+                    var groupedPotions = potions
+                        .Cast<Potion>()
+                        .GroupBy(p => p.Id)
+                        .ToList();
+
+                    Potion potionToUse;
+
+                    if (groupedPotions.Count == 1)
+                    { potionToUse = groupedPotions[0].First(); }
+                    else
+                    {
+                        Console.WriteLine("Choose a potion:");
+                        for (int i = 0; i < groupedPotions.Count; i++)
+                        {
+                            var first = groupedPotions[i].First();
+                            int count = groupedPotions[i].Count();
+                            Console.WriteLine($"{i + 1}. {first.Name} (x{count}) | {first.Desc}");
+                        }
+
+                        Console.WriteLine($"{groupedPotions.Count + 1}. Exit");
+
+                        if (!int.TryParse(Console.ReadLine(), out int choice) || choice < 1 || choice > groupedPotions.Count + 1)
+                        {
+                            Console.WriteLine("Invalid choice.");
+                            continue;
+                        }
+
+                        if (choice == groupedPotions.Count + 1)
+                        { continue; }
+                        potionToUse = groupedPotions[choice - 1].First();
+                    }
+
                     player.UsePotion(potionToUse.Id);
                     Console.WriteLine($"Used {potionToUse.Name}. Current HP: {player.CurrentHP}/{player.MaxHP}");
                 }
@@ -72,7 +104,7 @@ class Program
                     {
                         Console.WriteLine($"- {item.Name} ({item.Weight} kg)");
                     }
-                    continue; // Ne troši potez na gledanje inventara
+                    continue;
                 }
                 else
                 {

@@ -46,7 +46,12 @@ class Inventory<T> where T : Item
     }
 
     public bool Remove(int id)
-    { return Items.RemoveAll(item => item.Id == id) > 0; }
+    {
+        T? itemToRemove = Items.FirstOrDefault(item => item.Id == id);
+        if (itemToRemove == null) return false;
+
+        return Items.Remove(itemToRemove);
+    }
 
     public List<T> FilterByType<U>() where U : T
     { return Items.OfType<U>().Cast<T>().ToList(); }
