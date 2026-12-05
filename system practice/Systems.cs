@@ -24,26 +24,41 @@ public abstract class Entity : IDamageable
 
     public void TakeDamage(int amount, damageTypes damageType)
     {
-        int armorProtection = damageType == damageTypes.physical ? Armor.Resistance : 0;
-        int magicBoost = damageType == damageTypes.magic && Armor.ArmorType == ArmorTypes.magic ? Armor.DamageBoost : 0;
-        int finalDamage = Math.Max(amount * (1 + Armor.DamageBoost) - armorProtection, 0);
+        int armorProtection = 0;
 
+        if (Armor != null && damageType != damageTypes.poison)
+        {
+            if ((damageType == damageTypes.physical && Armor.ArmorType == ArmorTypes.physical) ||
+                (damageType == damageTypes.magic && Armor.ArmorType == ArmorTypes.magic))
+            { armorProtection = Armor.Resistance; }
+        }
+
+        int finalDamage = Math.Max(amount - armorProtection, 0);
         CurrentHP = Math.Max(CurrentHP - finalDamage, 0);
 
-        OnFightEvent?.Invoke($"{Name} takes {finalDamage} {damageType.ToString()} damage!");
+        OnFightEvent?.Invoke($"{Name} takes {finalDamage} {damageType} damage!");
         if (!IsAlive) OnFightEvent?.Invoke($"{Name} has been defeated!");
+    }
+
+    public virtual void Attack(Entity target)
+    {
+        int damage = EquippedWeapon.BaseDamage;
+
+        if (EquippedWeapon.DamageType == damageTypes.magic && Armor?.ArmorType == ArmorTypes.magic)
+        { damage += Armor.DamageBoost; }
+
+        bool isCrit = Random.Shared.NextDouble() < EquippedWeapon.CritChance;
+        if (isCrit)
+        {
+            damage *= 2;
+            OnFightEvent?.Invoke($"{Name} lands a CRITICAL hit!");
+        }
+
+        target.TakeDamage(damage, EquippedWeapon.DamageType);
     }
 
     public void Heal(int amount)
     { CurrentHP = Math.Clamp(CurrentHP + amount, 0, MaxHP); }
-
-    public virtual void Attack(Entity target)
-    {
-        bool isCrit = Random.Shared.NextDouble() < EquippedWeapon.CritChance;
-        int damage = isCrit ? EquippedWeapon.BaseDamage * 2 : EquippedWeapon.BaseDamage;
-        if (isCrit) OnFightEvent?.Invoke($"{Name} lands a CRITICAL hit!");
-        target.TakeDamage(damage, EquippedWeapon.DamageType);
-    }
 }
 
 public class Player : Entity

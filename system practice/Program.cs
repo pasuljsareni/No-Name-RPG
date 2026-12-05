@@ -138,6 +138,11 @@ class Program
                                 player.EquipWeapon(newWeapon);
                                 Console.WriteLine($"Equipped {newWeapon.Name}!");
                             }
+                            else if (loot is Armor newArmor)
+                            {
+                                player.EquipArmor(newArmor);
+                                Console.WriteLine($"Equipped {newArmor.Name}!");
+                            }
                         }
                         else
                         {
@@ -151,7 +156,8 @@ class Program
                 }
             }
 
-            Intermission(player, ref totalGold);
+            if (player.IsAlive && enemy != enemies.Last())
+            { Intermission(player, ref totalGold); }
         }
 
         Console.WriteLine(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");
