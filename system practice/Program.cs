@@ -44,17 +44,25 @@ class Program
 
     static void Main()
     {
+        Console.Write("What is your name warrior: ");
+        string playerName = Console.ReadLine() ?? "Arthur";
+
+        Console.WriteLine("\n");
+
         // 1. Kreiranje pocetnih predmeta
         Weapon rustySword = new Weapon(1, "Rusty Sword", "Old iron blade", 4.5, 15, 12, damageTypes.physical, 0.15);
-        Potion smallPotion = new Potion(2, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
-        Potion bigPotion = new Potion(3, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
+        Armor rustyArmor = new Armor(2, "Rusty Armor", "Gives slight defense", 3.0, 15, 3, ArmorTypes.physical, 0);
+        Potion smallPotion = new Potion(3, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
+        Potion bigPotion = new Potion(4, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
 
         // Loot predmeti za neprijatelje
-        Weapon fireStaff = new Weapon(4, "Ember Staff", "Deals magic damage", 3.0, 50, 20, damageTypes.magic, 0.25);
-        Weapon venomDagger = new Weapon(5, "Venom Dagger", "Ignores armor", 1.5, 45, 14, damageTypes.poison, 0.35);
+        Weapon fireStaff = new Weapon(5, "Ember Staff", "Deals magic damage", 3.0, 50, 20, damageTypes.magic, 0.25);
+        Weapon venomDagger = new Weapon(6, "Venom Dagger", "Ignores armor", 1.5, 45, 14, damageTypes.poison, 0.35);
+        Armor ironArmor = new Armor(7, "Iron Armor", "Gives moderate defense", 4.0, 25, 5, ArmorTypes.physical, 0);
+        Armor mageRobe = new Armor(8, "Mage Robe", "Less defense for a magic damage increase", 1.5, 30, 2, ArmorTypes.magic, 10);
 
         // 2. Kreiranje igraca i pretplata na event
-        Player player = new Player("Arthur", 100, 100, 3, rustySword);
+        Player player = new Player(playerName, 100, 100, rustySword, rustyArmor);
         player.OnFightEvent += Console.WriteLine;
 
         player.PlayerInventory.Add(smallPotion);
@@ -65,9 +73,9 @@ class Program
         // 3. Lista neprijatelja
         List<Enemy> enemies = new List<Enemy>
         {
-            new Enemy("Skeleton", 45, 45, 2, new Weapon(10, "Bone Club", "", 3.0, 5, 10, damageTypes.physical, 0.1), 15, new List<Item> { smallPotion, venomDagger }),
-            new Enemy("Dark Mage", 60, 60, 1, new Weapon(11, "Shadow Wand", "", 2.0, 10, 16, damageTypes.magic, 0.2), 35, new List<Item> { fireStaff, bigPotion }),
-            new Enemy("Swamp Viper", 50, 50, 0, new Weapon(12, "Fangs", "", 0, 0, 11, damageTypes.poison, 0.3), 25, new List<Item>()) // Prazan loot test
+            new Enemy("Skeleton", 45, 45, new Weapon(10, "Bone Club", "", 3.0, 5, 10, damageTypes.physical, 0.1), 15, new List<Item> { smallPotion, venomDagger, rustyArmor }, rustyArmor),
+            new Enemy("Dark Mage", 60, 60, new Weapon(11, "Shadow Wand", "", 2.0, 10, 16, damageTypes.magic, 0.2), 35, new List<Item> { fireStaff, bigPotion, mageRobe }, mageRobe),
+            new Enemy("Swamp Viper", 50, 50, new Weapon(12, "Fangs", "", 0, 0, 11, damageTypes.poison, 0.3), 25, new List<Item>()) // Prazan loot test
         };
 
         var combatOptions = new List<PromptChoices>

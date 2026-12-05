@@ -5,6 +5,9 @@ using System.Text;
 public enum damageTypes
 { physical, magic, poison }
 
+public enum ArmorTypes
+{ physical, magic }
+
 public abstract class Item
 {
     public int Id { get; }
@@ -20,6 +23,48 @@ public abstract class Item
         Desc = desc;
         Weight = weight;
         Value = value;
+    }
+}
+
+public class Weapon : Item
+{
+    public int BaseDamage { get; }
+    public damageTypes DamageType { get; }
+    public double CritChance { get; }
+
+    public Weapon(int id, string name, string desc, double weight, int value,
+        int baseDamage, damageTypes damageType, double critChance)
+        : base(id, name, desc, weight, value)
+    {
+        BaseDamage = baseDamage;
+        DamageType = damageType;
+        CritChance = critChance;
+    }
+}
+
+public class Potion : Item, IUsable
+{
+    public int HealAmount { get; }
+
+    public Potion(int id, string name, string desc, double weight, int value, int healAmount)
+        : base(id, name, desc, weight, value)
+    { HealAmount = healAmount; }
+
+    public void Use(Entity user, Entity meta) => user.Heal(HealAmount);
+}
+
+public class Armor : Item //for now its whole set at once
+{
+    public int Resistance { get; }
+    public ArmorTypes ArmorType { get; }
+    public int DamageBoost { get; }
+
+    public Armor(int id, string name, string desc, double weight, int value, int resistance, ArmorTypes armorType, int damageBoost)
+        : base(id, name, desc, weight, value)
+    { 
+        Resistance = resistance;
+        ArmorType = armorType;
+        DamageBoost = damageBoost;
     }
 }
 
