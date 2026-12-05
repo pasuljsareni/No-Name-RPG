@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-interface IDamageable
+public interface IDamageable
 {
     public int CurrentHP { get; }
     public int MaxHP { get; }
@@ -11,7 +11,7 @@ interface IDamageable
     public void TakeDamage(int amount, damageTypes damageType);
 }
 
-interface IUsable
+public interface IUsable
 {
     public void Use(Entity user, Entity meta);
 }

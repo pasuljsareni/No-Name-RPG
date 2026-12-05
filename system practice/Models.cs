@@ -5,7 +5,7 @@ using System.Text;
 public enum damageTypes
 { physical, magic, poison }
 
-abstract class Item
+public abstract class Item
 {
     public int Id { get; }
     public string Name { get; }
@@ -23,7 +23,7 @@ abstract class Item
     }
 }
 
-class Inventory<T> where T : Item
+public class Inventory<T> where T : Item
 {
     private List<T> Items = new List<T>();
     public double MaxWeight { get; }
@@ -60,4 +60,13 @@ class Inventory<T> where T : Item
     {
         return Items.GetEnumerator();
     }
+}
+
+public enum PromptChoices
+{
+    Attack,
+    Drink_Potion,
+    Inventory,
+    Shop,
+    To_Battle,
 }

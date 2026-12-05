@@ -3,7 +3,7 @@ using System.ComponentModel.Design;
 using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
 
-class Weapon : Item
+public class Weapon : Item
 {
     public int BaseDamage { get; }
     public damageTypes DamageType { get; }
@@ -19,7 +19,7 @@ class Weapon : Item
     }
 }
 
-class Potion : Item, IUsable
+public class Potion : Item, IUsable
 {
     public int HealAmount { get; }
 
@@ -30,7 +30,7 @@ class Potion : Item, IUsable
     public void Use(Entity user, Entity meta) => user.Heal(HealAmount);
 }
 
-abstract class Entity : IDamageable
+public abstract class Entity : IDamageable
 {
     public string Name { get; }
     public int CurrentHP { get; protected set; }
@@ -72,7 +72,7 @@ abstract class Entity : IDamageable
     }
 }
 
-class Player : Entity
+public class Player : Entity
 {
     public Inventory<Item> PlayerInventory = new Inventory<Item>(20);
 
@@ -96,7 +96,7 @@ class Player : Entity
     }
 }
 
-class Enemy : Entity
+public class Enemy : Entity
 {
     public int GoldAward { get; }
     public List<Item> LootTable = new List<Item>();

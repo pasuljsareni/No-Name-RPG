@@ -5,9 +5,46 @@ using System.Text;
 
 class Program
 {
+    static void Intermission(Player player, ref int gold)
+    {
+        Console.WriteLine("\n=== INTERMISSION (Safe Camp) ===");
+
+        var intermissionOptions = new List<PromptChoices>
+    {
+        PromptChoices.Drink_Potion,
+        PromptChoices.Inventory,
+        PromptChoices.Shop,
+        PromptChoices.To_Battle
+    };
+
+        while (true)
+        {
+            PromptChoices choice = Actions.ChoicePrompt(intermissionOptions);
+
+            switch (choice)
+            {
+                case PromptChoices.Drink_Potion:
+                    Actions.HandleDrinkPotion(player);
+                    break;
+
+                case PromptChoices.Inventory:
+                    Actions.HandleInventory(player, gold);
+                    break;
+
+                case PromptChoices.Shop:
+                    Actions.HandleShop(player, ref gold);
+                    break;
+
+                case PromptChoices.To_Battle:
+                    Console.WriteLine("Heading back into battle...");
+                    return;
+            }
+        }
+    }
+
     static void Main()
     {
-        // 1. Kreiranje početnih predmeta
+        // 1. Kreiranje pocetnih predmeta
         Weapon rustySword = new Weapon(1, "Rusty Sword", "Old iron blade", 4.5, 15, 12, damageTypes.physical, 0.15);
         Potion smallPotion = new Potion(2, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
         Potion bigPotion = new Potion(3, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
@@ -16,7 +53,7 @@ class Program
         Weapon fireStaff = new Weapon(4, "Ember Staff", "Deals magic damage", 3.0, 50, 20, damageTypes.magic, 0.25);
         Weapon venomDagger = new Weapon(5, "Venom Dagger", "Ignores armor", 1.5, 45, 14, damageTypes.poison, 0.35);
 
-        // 2. Kreiranje igrača i pretplata na event
+        // 2. Kreiranje igraca i pretplata na event
         Player player = new Player("Arthur", 100, 100, 3, rustySword);
         player.OnFightEvent += Console.WriteLine;
 
@@ -33,6 +70,13 @@ class Program
             new Enemy("Swamp Viper", 50, 50, 0, new Weapon(12, "Fangs", "", 0, 0, 11, damageTypes.poison, 0.3), 25, new List<Item>()) // Prazan loot test
         };
 
+        var combatOptions = new List<PromptChoices>
+        {
+            PromptChoices.Attack,
+            PromptChoices.Drink_Potion,
+            PromptChoices.Inventory
+        };
+
         // 4. Glavna borbena petlja
         foreach (Enemy enemy in enemies)
         {
@@ -44,75 +88,22 @@ class Program
             while (player.IsAlive && enemy.IsAlive)
             {
                 Console.WriteLine($"\n[{player.Name} HP: {player.CurrentHP}/{player.MaxHP}] vs [{enemy.Name} HP: {enemy.CurrentHP}/{enemy.MaxHP}]");
-                Console.WriteLine("1. Attack | 2. Drink Potion | 3. Inventory");
-                Console.Write("Choice: ");
-                string? input = Console.ReadLine();
 
-                if (input == "1")
-                {
-                    player.Attack(enemy);
-                }
-                else if (input == "2")
-                {
-                    var potions = player.PlayerInventory.FilterByType<Potion>();
+                PromptChoices action = Actions.ChoicePrompt(combatOptions);
 
-                    if (potions.Count == 0)
-                    {
-                        Console.WriteLine("No potions left!");
+                switch (action)
+                {
+                    case PromptChoices.Attack:
+                        player.Attack(enemy);
+                        break;
+                    case PromptChoices.Drink_Potion:
+                        if (!Actions.HandleDrinkPotion(player)) continue;
+                        break;
+                    case PromptChoices.Inventory:
+                        Actions.HandleInventory(player, totalGold);
                         continue;
-                    }
-
-                    var groupedPotions = potions
-                        .Cast<Potion>()
-                        .GroupBy(p => p.Id)
-                        .ToList();
-
-                    Potion potionToUse;
-
-                    if (groupedPotions.Count == 1)
-                    { potionToUse = groupedPotions[0].First(); }
-                    else
-                    {
-                        Console.WriteLine("Choose a potion:");
-                        for (int i = 0; i < groupedPotions.Count; i++)
-                        {
-                            var first = groupedPotions[i].First();
-                            int count = groupedPotions[i].Count();
-                            Console.WriteLine($"{i + 1}. {first.Name} (x{count}) | {first.Desc}");
-                        }
-
-                        Console.WriteLine($"{groupedPotions.Count + 1}. Exit");
-
-                        if (!int.TryParse(Console.ReadLine(), out int choice) || choice < 1 || choice > groupedPotions.Count + 1)
-                        {
-                            Console.WriteLine("Invalid choice.");
-                            continue;
-                        }
-
-                        if (choice == groupedPotions.Count + 1)
-                        { continue; }
-                        potionToUse = groupedPotions[choice - 1].First();
-                    }
-
-                    player.UsePotion(potionToUse.Id);
-                    Console.WriteLine($"Used {potionToUse.Name}. Current HP: {player.CurrentHP}/{player.MaxHP}");
-                }
-                else if (input == "3")
-                {
-                    Console.WriteLine($"--- Inventory ({player.PlayerInventory.CurrentWeight():F1}/{player.PlayerInventory.MaxWeight:F1} kg) | Gold: {totalGold} ---");
-                    foreach (Item item in player.PlayerInventory)
-                    {
-                        Console.WriteLine($"- {item.Name} ({item.Weight} kg)");
-                    }
-                    continue;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input.");
-                    continue;
                 }
 
-                // Potez neprijatelja ako je preživeo
                 if (enemy.IsAlive)
                 {
                     enemy.Attack(player);
@@ -151,6 +142,8 @@ class Program
                     Console.WriteLine($"{enemy.Name} dropped no items.");
                 }
             }
+
+            Intermission(player, ref totalGold);
         }
 
         Console.WriteLine(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");
