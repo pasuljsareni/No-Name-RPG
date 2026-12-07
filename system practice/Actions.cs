@@ -1,10 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 using System;
 using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
+using System.Text;
 
 static class Actions
 {
@@ -76,5 +76,70 @@ static class Actions
     public static void HandleShop(Player player, ref int gold)
     {
         Console.WriteLine($"Welcome to the Shop! Your gold: {gold}");
+    }
+
+    private static void ChangeOnInput(Player player, List<Item> items)
+    {
+        string? input = Console.ReadLine();
+
+        if (!int.TryParse(input, out int choice) || choice < 1 || choice > items.Count + 1)
+        {
+            Console.WriteLine("Invalid choice.");
+            return;
+        }
+
+        if (choice == items.Count + 1) return;
+
+        Item selectedItem = items[choice - 1];
+
+        if (selectedItem is Weapon weapon)
+        {
+            player.EquipWeapon(weapon);
+            Console.WriteLine($"Equipped {weapon.Name}!");
+        }
+        else if (selectedItem is Armor armor)
+        {
+            player.EquipArmor(armor);
+            Console.WriteLine($"Equipped {armor.Name}!");
+        }
+    }
+
+    public static void ChangeEquipment(Player player)
+    {
+        int counter = 1;
+        List<Item> items = new List<Item>();
+
+        var weapons = player.PlayerInventory.FilterByType<Weapon>();
+        var armors = player.PlayerInventory.FilterByType<Armor>();
+
+        if (weapons.Count == 0 && armors.Count == 0)
+        {
+            Console.WriteLine("You have no weapons or armor in your inventory.");
+            return;
+        }
+
+
+        Console.WriteLine("--- Weapons ---");
+        foreach (var item in weapons)
+        {
+            string equippedTag = item == player.EquippedWeapon ? " [Equipped]" : "";
+            Console.WriteLine($"{counter}. {item.Name}{equippedTag}");
+            items.Add(item);
+            counter++;
+        }
+
+        Console.WriteLine("--- Armor ---");
+        foreach (var item in armors)
+        {
+            string equippedTag = item == player.Armor ? " [Equipped]" : "";
+            Console.WriteLine($"{counter}. {item.Name}{equippedTag}");
+            items.Add(item);
+            counter++;
+        }
+        Console.WriteLine($"{counter}. Exit");
+
+        Console.Write("\nWhat would you like to equip: ");
+
+        ChangeOnInput(player, items);
     }
 }

@@ -14,7 +14,8 @@ class Program
         PromptChoices.Drink_Potion,
         PromptChoices.Inventory,
         PromptChoices.Shop,
-        PromptChoices.To_Battle
+        PromptChoices.Change_Equipment,
+        PromptChoices.To_Battle,
     };
 
         while (true)
@@ -35,6 +36,10 @@ class Program
                     Actions.HandleShop(player, ref gold);
                     break;
 
+                case PromptChoices.Change_Equipment:
+                    Actions.ChangeEquipment(player);
+                    break;
+
                 case PromptChoices.To_Battle:
                     Console.WriteLine("Heading back into battle...");
                     return;
@@ -49,20 +54,20 @@ class Program
 
         Console.WriteLine("\n");
 
-        // 1. Kreiranje pocetnih predmeta
+        //Kreiranje pocetnih predmeta
         Weapon rustySword = new Weapon(1, "Rusty Sword", "Old iron blade", 4.5, 15, 12, damageTypes.physical, 0.15);
-        Armor rustyArmor = new Armor(2, "Rusty Armor", "Gives slight defense", 3.0, 15, 3, ArmorTypes.physical, 0);
         Potion smallPotion = new Potion(3, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
         Potion bigPotion = new Potion(4, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
 
-        // Loot predmeti za neprijatelje
+        //Loot predmeti za neprijatelje
         Weapon fireStaff = new Weapon(5, "Ember Staff", "Deals magic damage", 3.0, 50, 20, damageTypes.magic, 0.25);
         Weapon venomDagger = new Weapon(6, "Venom Dagger", "Ignores armor", 1.5, 45, 14, damageTypes.poison, 0.35);
+        Armor rustyArmor = new Armor(2, "Rusty Armor", "Gives slight defense", 3.0, 15, 3, ArmorTypes.physical, 0);
         Armor ironArmor = new Armor(7, "Iron Armor", "Gives moderate defense", 4.0, 25, 5, ArmorTypes.physical, 0);
         Armor mageRobe = new Armor(8, "Mage Robe", "Less defense for a magic damage increase", 1.5, 30, 2, ArmorTypes.magic, 10);
 
-        // 2. Kreiranje igraca i pretplata na event
-        Player player = new Player(playerName, 100, 100, rustySword, rustyArmor);
+        //Kreiranje igraca i pretplata na event
+        Player player = new Player(playerName, 100, 100, rustySword);
         player.OnFightEvent += Console.WriteLine;
 
         player.PlayerInventory.Add(smallPotion);
@@ -70,7 +75,7 @@ class Program
 
         int totalGold = 0;
 
-        // 3. Lista neprijatelja
+        //Lista neprijatelja
         List<Enemy> enemies = new List<Enemy>
         {
             new Enemy("Skeleton", 45, 45, new Weapon(10, "Bone Club", "", 3.0, 5, 10, damageTypes.physical, 0.1), 15, new List<Item> { smallPotion, venomDagger, rustyArmor }, rustyArmor),
@@ -85,7 +90,7 @@ class Program
             PromptChoices.Inventory
         };
 
-        // 4. Glavna borbena petlja
+        //Glavna petlja
         foreach (Enemy enemy in enemies)
         {
             if (!player.IsAlive) break;
@@ -118,12 +123,12 @@ class Program
                 }
             }
 
-            // 5. Kraj borbe i Loot
+            //Kraj borbe i Loot
             if (!enemy.IsAlive)
             {
                 totalGold += enemy.GoldAward;
                 Console.WriteLine($"You gained {enemy.GoldAward} gold! (Total: {totalGold})");
-
+                
                 Item? loot = enemy.DropLoot();
                 if (loot != null)
                 {
@@ -131,23 +136,9 @@ class Program
                     if (Console.ReadLine()?.ToLower() == "y")
                     {
                         if (player.PlayerInventory.Add(loot))
-                        {
-                            Console.WriteLine($"Added {loot.Name} to inventory.");
-                            if (loot is Weapon newWeapon)
-                            {
-                                player.EquipWeapon(newWeapon);
-                                Console.WriteLine($"Equipped {newWeapon.Name}!");
-                            }
-                            else if (loot is Armor newArmor)
-                            {
-                                player.EquipArmor(newArmor);
-                                Console.WriteLine($"Equipped {newArmor.Name}!");
-                            }
-                        }
+                        { Console.WriteLine($"Added {loot.Name} to inventory."); }
                         else
-                        {
-                            Console.WriteLine("Inventory is too heavy!");
-                        }
+                        { Console.WriteLine("Inventory is too heavy!"); }
                     }
                 }
                 else

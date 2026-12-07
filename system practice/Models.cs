@@ -98,8 +98,7 @@ public class Inventory<T> where T : Item
         return Items.Remove(itemToRemove);
     }
 
-    public List<T> FilterByType<U>() where U : T
-    { return Items.OfType<U>().Cast<T>().ToList(); }
+    public List<U> FilterByType<U>() where U : T => Items.OfType<U>().ToList();
 
     public IEnumerator<T> GetEnumerator()
     {
@@ -114,4 +113,5 @@ public enum PromptChoices
     Inventory,
     Shop,
     To_Battle,
+    Change_Equipment,
 }
