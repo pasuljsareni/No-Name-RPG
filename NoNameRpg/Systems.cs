@@ -64,6 +64,7 @@ public abstract class Entity : IDamageable
 public class Player : Entity
 {
     public Inventory<Item> PlayerInventory = new Inventory<Item>(20);
+    public int Gold { get; protected set; }
 
     public Player(string name, int currentHP, int maxHP, Weapon equippedWeapon, Armor armor = null)
         : base(name, currentHP, maxHP, equippedWeapon, armor) { }
@@ -86,6 +87,9 @@ public class Player : Entity
             }
         }
     }
+
+    public void ChangeGold(int amount)
+    { Gold += amount; }
 }
 
 public class Enemy : Entity
