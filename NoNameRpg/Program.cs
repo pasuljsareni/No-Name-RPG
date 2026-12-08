@@ -158,7 +158,7 @@ class Program
 
 
             if (player.IsAlive && enemy != enemies.Last())
-            { Intermission(player, player.Gold); }
+            { Intermission(player); }
         }
 
         UI.Typewrite(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");
