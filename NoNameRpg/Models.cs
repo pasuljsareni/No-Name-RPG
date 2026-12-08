@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 
@@ -68,10 +69,11 @@ public class Armor : Item //for now its whole set at once
     }
 }
 
-public class Inventory<T> where T : Item
+public class Inventory<T> : IEnumerable<T> where T : Item
 {
     private List<T> Items = new List<T>();
     public double MaxWeight { get; }
+    public IEnumerator<T> GetEnumerator() => Items.GetEnumerator();
 
     public Inventory(double maxWeight)
     {
@@ -100,10 +102,7 @@ public class Inventory<T> where T : Item
 
     public List<U> FilterByType<U>() where U : T => Items.OfType<U>().ToList();
 
-    public IEnumerator<T> GetEnumerator()
-    {
-        return Items.GetEnumerator();
-    }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
 public enum PromptChoices

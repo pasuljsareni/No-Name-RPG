@@ -77,15 +77,10 @@ public class Player : Entity
 
     public void UsePotion(int itemId)
     {
-        foreach (Item item in PlayerInventory)
-        {
-            if (item is Potion potion && potion.Id == itemId)
-            {
-                potion.Use(this, this);
-                PlayerInventory.Remove(itemId);
-                return;
-            }
-        }
+        var potion = PlayerInventory.OfType<Potion>().FirstOrDefault(p => p.Id == itemId);
+        if (potion == null) return;
+        potion.Use(this, this);
+        PlayerInventory.Remove(itemId);
     }
 
     public void ChangeGold(int amount)
