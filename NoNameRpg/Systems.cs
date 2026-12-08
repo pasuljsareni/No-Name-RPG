@@ -13,11 +13,11 @@ public abstract class Entity : IDamageable
     public Weapon EquippedWeapon { get; protected set; }
     public event Action<string> OnFightEvent;
     
-    public Entity(string name, int currentHP, int maxHP, Weapon equippedWeapon, Armor armor = null)
+    public Entity(string name, int maxHP, Weapon equippedWeapon, Armor armor = null)
     { 
         Name = name;
-        CurrentHP = currentHP;
         MaxHP = maxHP;
+        CurrentHP = maxHP;
         Armor = armor;
         EquippedWeapon = equippedWeapon;
     }
@@ -66,8 +66,8 @@ public class Player : Entity
     public Inventory<Item> PlayerInventory = new Inventory<Item>(20);
     public int Gold { get; protected set; }
 
-    public Player(string name, int currentHP, int maxHP, Weapon equippedWeapon, Armor armor = null)
-        : base(name, currentHP, maxHP, equippedWeapon, armor) { }
+    public Player(string name, int maxHP, Weapon equippedWeapon, Armor armor = null)
+        : base(name, maxHP, equippedWeapon, armor) { }
 
     public void EquipWeapon(Weapon newWeapon)
         { this.EquippedWeapon = newWeapon; }
@@ -92,8 +92,8 @@ public class Enemy : Entity
     public int GoldAward { get; }
     public List<Item> LootTable = new List<Item>();
 
-    public Enemy(string name, int currentHP, int maxHP, Weapon equippedWeapon, int goldAward, List<Item> lootTable, Armor armor = null)
-    : base(name, currentHP, maxHP, equippedWeapon, armor)
+    public Enemy(string name, int maxHP, Weapon equippedWeapon, int goldAward, List<Item> lootTable, Armor armor = null)
+    : base(name, maxHP, equippedWeapon, armor)
     {
         GoldAward = goldAward;
         LootTable = lootTable;

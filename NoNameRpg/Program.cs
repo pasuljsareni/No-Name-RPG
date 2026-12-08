@@ -68,7 +68,7 @@ class Program
         Armor ironArmor = new Armor(7, "Iron Armor", "Gives moderate defense", 4.0, 25, 5, ArmorTypes.physical, 0);
         Armor mageRobe = new Armor(8, "Mage Robe", "Less defense for a magic damage increase", 1.5, 30, 2, ArmorTypes.magic, 10);
 
-        //Kreiranje igraca i pretplata na event
+        //Creating player and subscribing to event
         Player player = new Player(playerName, 100, 100, rustySword);
         player.OnFightEvent += Console.WriteLine;
 
@@ -79,9 +79,9 @@ class Program
         //Enemy list
         List<Enemy> enemies = new List<Enemy>
         {
-            new Enemy("Skeleton", 45, 45, new Weapon(10, "Bone Club", "", 3.0, 5, 10, DamageTypes.physical, 0.1), 15, new List<Item> { smallPotion, venomDagger, rustyArmor }, rustyArmor),
-            new Enemy("Dark Mage", 60, 60, new Weapon(11, "Shadow Wand", "", 2.0, 10, 16, DamageTypes.magic, 0.2), 35, new List<Item> { fireStaff, bigPotion, mageRobe }, mageRobe),
-            new Enemy("Swamp Viper", 50, 50, new Weapon(12, "Fangs", "", 0, 0, 11, DamageTypes.poison, 0.3), 25, new List<Item>()) // Prazan loot test
+            new Enemy("Skeleton", 45, new Weapon(10, "Bone Club", "", 3.0, 5, 10, DamageTypes.physical, 0.1), 15, new List<Item> { smallPotion, venomDagger, rustyArmor }, rustyArmor),
+            new Enemy("Dark Mage", 60, new Weapon(11, "Shadow Wand", "", 2.0, 10, 16, DamageTypes.magic, 0.2), 35, new List<Item> { fireStaff, bigPotion, mageRobe }, mageRobe),
+            new Enemy("Swamp Viper", 50, new Weapon(12, "Fangs", "", 0, 0, 11, DamageTypes.poison, 0.3), 25, new List<Item>()) // Prazan loot test
         };
 
         var combatOptions = new List<PromptChoices>
