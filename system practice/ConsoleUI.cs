@@ -8,11 +8,11 @@ using static System.Net.Mime.MediaTypeNames;
 
 static class UI
 {
-    public static void MakeBox(string message)
+    public static void MakeBox(string text)
     {
-        string border = new string('─', message.Length + 2);
+        string border = new string('─', text.Length + 2);
         Console.WriteLine($"┌{border}┐");
-        Console.WriteLine($"│ {message} │");
+        Console.WriteLine($"│ {text} │");
         Console.WriteLine($"└{border}┘");
     }
 
@@ -41,5 +41,15 @@ static class UI
         Console.ResetColor();
         Console.ReadKey();
         Console.Clear();
+    }
+
+    public static void Typewrite(string text, int effectLength = 35)
+    {
+        for (int i = 0; i < text.Length; i++)
+        {
+            Console.Write(text[i]);
+            Thread.Sleep(effectLength);
+        }
+        Console.WriteLine();
     }
 }

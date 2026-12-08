@@ -7,7 +7,7 @@ class Program
 {
     static void Intermission(Player player, ref int gold)
     {
-        Console.WriteLine("\n=== INTERMISSION (Safe Camp) ===");
+        UI.Typewrite("\n=== INTERMISSION (Safe Camp) ===");
 
         var intermissionOptions = new List<PromptChoices>
     {
@@ -98,7 +98,7 @@ class Program
             if (!player.IsAlive) break;
 
             enemy.OnFightEvent += Console.WriteLine;
-            Console.WriteLine($"\n=== {enemy.Name} appears! HP: {enemy.CurrentHP} ===");
+            UI.Typewrite($"\n=== {enemy.Name} appears! HP: {enemy.CurrentHP} ===");
 
             while (player.IsAlive && enemy.IsAlive)
             {
