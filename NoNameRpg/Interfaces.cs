@@ -8,7 +8,7 @@ public interface IDamageable
     public int MaxHP { get; }
     public bool IsAlive { get; }
 
-    public void TakeDamage(int amount, damageTypes damageType);
+    public void TakeDamage(int amount, DamageTypes damageType);
 }
 
 public interface IUsable
