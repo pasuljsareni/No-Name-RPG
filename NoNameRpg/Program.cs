@@ -5,7 +5,7 @@ using System.Text;
 
 class Program
 {
-    static void Intermission(Player player, ref int gold)
+    static void Intermission(Player player)
     {
         Console.WriteLine("\n=== INTERMISSION (Safe Camp) ===");
 
@@ -29,11 +29,11 @@ class Program
                     break;
 
                 case PromptChoices.Inventory:
-                    Actions.HandleInventory(player, gold);
+                    Actions.HandleInventory(player);
                     break;
 
                 case PromptChoices.Shop:
-                    Actions.HandleShop(player, ref gold);
+                    Actions.HandleShop(player);
                     break;
 
                 case PromptChoices.Change_Equipment:
@@ -73,8 +73,6 @@ class Program
         player.PlayerInventory.Add(smallPotion);
         player.PlayerInventory.Add(bigPotion);
 
-        int totalGold = 0;
-
         //Lista neprijatelja
         List<Enemy> enemies = new List<Enemy>
         {
@@ -113,7 +111,7 @@ class Program
                         if (!Actions.HandleDrinkPotion(player)) continue;
                         break;
                     case PromptChoices.Inventory:
-                        Actions.HandleInventory(player, totalGold);
+                        Actions.HandleInventory(player);
                         continue;
                 }
 
@@ -126,8 +124,8 @@ class Program
             //Kraj borbe i Loot
             if (!enemy.IsAlive)
             {
-                totalGold += enemy.GoldAward;
-                Console.WriteLine($"You gained {enemy.GoldAward} gold! (Total: {totalGold})");
+                player.ChangeGold(enemy.GoldAward);
+                Console.WriteLine($"You gained {enemy.GoldAward} gold! (Total: {player.Gold})");
                 
                 Item? loot = enemy.DropLoot();
                 if (loot != null)
@@ -148,7 +146,7 @@ class Program
             }
 
             if (player.IsAlive && enemy != enemies.Last())
-            { Intermission(player, ref totalGold); }
+            { Intermission(player, player.Gold); }
         }
 
         Console.WriteLine(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");

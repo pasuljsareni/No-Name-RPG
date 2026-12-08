@@ -64,18 +64,18 @@ static class Actions
         return true;
     }
 
-    public static void HandleInventory(Player player, int gold)
+    public static void HandleInventory(Player player)
     {
-        Console.WriteLine($"--- Inventory ({player.PlayerInventory.CurrentWeight():F1}/{player.PlayerInventory.MaxWeight:F1} kg) | Gold: {gold} ---");
+        Console.WriteLine($"--- Inventory ({player.PlayerInventory.CurrentWeight():F1}/{player.PlayerInventory.MaxWeight:F1} kg) | Gold: {player.Gold} ---");
         foreach (Item item in player.PlayerInventory)
         {
             Console.WriteLine($"- {item.Name} ({item.Weight} kg)");
         }
     }
 
-    public static void HandleShop(Player player, ref int gold)
+    public static void HandleShop(Player player)
     {
-        Console.WriteLine($"Welcome to the Shop! Your gold: {gold}");
+        Console.WriteLine($"Welcome to the Shop! Your gold: {player.Gold}");
     }
 
     private static void ChangeOnInput(Player player, List<Item> items)
