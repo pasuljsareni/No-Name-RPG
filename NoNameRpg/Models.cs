@@ -71,9 +71,9 @@ public class Armor : Item //for now its whole set at once
 
 public class Inventory<T> : IEnumerable<T> where T : Item
 {
-    private List<T> Items = new List<T>();
+    private List<T> _items = new List<T>();
     public double MaxWeight { get; }
-    public IEnumerator<T> GetEnumerator() => Items.GetEnumerator();
+    public IEnumerator<T> GetEnumerator() => _items.GetEnumerator();
 
     public Inventory(double maxWeight)
     {
@@ -81,26 +81,26 @@ public class Inventory<T> : IEnumerable<T> where T : Item
     }
 
     public double CurrentWeight()
-    { return Items.Sum(item => item.Weight); }
+    { return _items.Sum(item => item.Weight); }
 
     public bool Add(T item)
     {
         bool canAdd = CurrentWeight() + item.Weight <= MaxWeight;
 
-        if (canAdd) Items.Add(item);
+        if (canAdd) _items.Add(item);
 
         return canAdd;
     }
 
     public bool Remove(int id)
     {
-        T? itemToRemove = Items.FirstOrDefault(item => item.Id == id);
+        T? itemToRemove = _items.FirstOrDefault(item => item.Id == id);
         if (itemToRemove == null) return false;
 
-        return Items.Remove(itemToRemove);
+        return _items.Remove(itemToRemove);
     }
 
-    public List<U> FilterByType<U>() where U : T => Items.OfType<U>().ToList();
+    public List<U> FilterByType<U>() where U : T => _items.OfType<U>().ToList();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

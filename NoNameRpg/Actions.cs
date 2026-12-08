@@ -1,6 +1,4 @@
 ﻿using System;
-using System;
-using System.Collections.Generic;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -46,7 +44,7 @@ static class Actions
         for (int i = 0; i < groupedPotions.Count; i++)
         {
             var first = groupedPotions[i].First();
-            Console.WriteLine($"{i + 1}. {first.Name} (x{groupedPotions[i].Count()}) | {first.description}");
+            Console.WriteLine($"{i + 1}. {first.Name} (x{groupedPotions[i].Count()}) | {first.Description}");
         }
         Console.WriteLine($"{groupedPotions.Count + 1}. Exit");
 
