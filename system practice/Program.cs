@@ -41,6 +41,7 @@ class Program
                     break;
 
                 case PromptChoices.To_Battle:
+                    Console.Clear();
                     Console.WriteLine("Heading back into battle...");
                     return;
             }
@@ -70,6 +71,7 @@ class Program
         Player player = new Player(playerName, 100, 100, rustySword);
         player.OnFightEvent += Console.WriteLine;
 
+        player.PlayerInventory.Add(rustySword);
         player.PlayerInventory.Add(smallPotion);
         player.PlayerInventory.Add(bigPotion);
 
@@ -96,11 +98,15 @@ class Program
             if (!player.IsAlive) break;
 
             enemy.OnFightEvent += Console.WriteLine;
-            Console.WriteLine($"\n=== {enemy.Name} appears! (HP: {enemy.CurrentHP}/{enemy.MaxHP}) ===");
+            Console.WriteLine($"\n=== {enemy.Name} appears! HP: {enemy.CurrentHP} ===");
 
             while (player.IsAlive && enemy.IsAlive)
             {
-                Console.WriteLine($"\n[{player.Name} HP: {player.CurrentHP}/{player.MaxHP}] vs [{enemy.Name} HP: {enemy.CurrentHP}/{enemy.MaxHP}]");
+                Console.Write($"\n[{player.Name} {UI.DrawHealthBar(player.CurrentHP, player.MaxHP)}]");
+                Console.ResetColor();
+                Console.Write(" vs ");
+                Console.Write($"[{enemy.Name} {UI.DrawHealthBar(enemy.CurrentHP, enemy.MaxHP)}]\n");
+                Console.ResetColor();
 
                 PromptChoices action = Actions.ChoicePrompt(combatOptions);
 
@@ -126,17 +132,19 @@ class Program
             //Kraj borbe i Loot
             if (!enemy.IsAlive)
             {
+                Console.Clear();
+
                 totalGold += enemy.GoldAward;
-                Console.WriteLine($"You gained {enemy.GoldAward} gold! (Total: {totalGold})");
+                Console.WriteLine($"{enemy.Name} has been defeated!\nYou gained {enemy.GoldAward} gold! (Total: {totalGold})");
                 
                 Item? loot = enemy.DropLoot();
                 if (loot != null)
                 {
-                    Console.WriteLine($"{enemy.Name} dropped: {loot.Name} ({loot.Weight} kg). Pick up? (y/n)");
+                    Console.WriteLine($"\n{enemy.Name} dropped: {loot.Name} ({loot.Weight} kg). Pick up? (y/n)\n");
                     if (Console.ReadLine()?.ToLower() == "y")
                     {
                         if (player.PlayerInventory.Add(loot))
-                        { Console.WriteLine($"Added {loot.Name} to inventory."); }
+                        { Console.WriteLine($"\nAdded {loot.Name} to inventory."); }
                         else
                         { Console.WriteLine("Inventory is too heavy!"); }
                     }

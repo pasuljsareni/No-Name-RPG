@@ -12,14 +12,14 @@ static class Actions
     {
         while (true)
         {
-            string query = "\n";
+            string query = "";
             for (int i = 0; i < choices.Count; i++)
             {
                 string label = choices[i].ToString().Replace("_", " ");
                 query += $"{i + 1}. {label}" + (i == choices.Count - 1 ? "" : " | ");
             }
-
-            Console.WriteLine(query);
+            UI.MakeBox(query);
+            //Console.WriteLine(query);
             Console.Write("Choice: ");
 
             if (int.TryParse(Console.ReadLine(), out int input) && input >= 1 && input <= choices.Count)
@@ -117,7 +117,6 @@ static class Actions
             Console.WriteLine("You have no weapons or armor in your inventory.");
             return;
         }
-
 
         Console.WriteLine("--- Weapons ---");
         foreach (var item in weapons)

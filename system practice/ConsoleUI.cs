@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
+using static System.Net.Mime.MediaTypeNames;
+
+static class UI
+{
+    public static void MakeBox(string message)
+    {
+        string border = new string('─', message.Length + 2);
+        Console.WriteLine($"┌{border}┐");
+        Console.WriteLine($"│ {message} │");
+        Console.WriteLine($"└{border}┘");
+    }
+
+    public static string DrawHealthBar(int currentHP, int maxHP, bool changeColor = true)
+    {
+        int numberOfBlocks = 20;
+        double ratio = maxHP > 0 ? (double)currentHP / maxHP : 0;
+
+        if (changeColor)
+        {
+            if (ratio >= 0.50) Console.ForegroundColor = ConsoleColor.Green;
+            else if (ratio >= 0.25) Console.ForegroundColor = ConsoleColor.Yellow;
+            else Console.ForegroundColor = ConsoleColor.Red;
+        }
+
+        int fullBlocks = currentHP > 0 ? (int)Math.Ceiling(ratio * numberOfBlocks) : 0;
+
+        string bar = new string('█', fullBlocks) + new string('░', numberOfBlocks - fullBlocks);
+        return $"HP: [{bar}] {currentHP}/{maxHP}";
+    }
+}
