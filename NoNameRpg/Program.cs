@@ -41,7 +41,7 @@ class Program
                     break;
 
                 case PromptChoices.To_Battle:
-                    UI.Pause();
+                    UI.Pause(player);
                     Console.WriteLine("Heading back into battle...");
                     return;
             }
@@ -51,12 +51,14 @@ class Program
     static void Main()
     {
         Console.Write("What is your name warrior: ");
-        string playerName = Console.ReadLine() ?? "Arthur";
+        string? input = Console.ReadLine();
+        string playerName = string.IsNullOrWhiteSpace(input) ? "Arthur" : input.Trim();
 
         Console.WriteLine("\n");
 
         //Kreiranje pocetnih predmeta
         Weapon rustySword = new Weapon(1, "Rusty Sword", "Old iron blade", 4.5, 15, 12, damageTypes.physical, 0.15);
+        Armor noArmor = new Armor(99, "No Armor", "", 0.0, 0, 0, ArmorTypes.physical, 0);
         Potion smallPotion = new Potion(3, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
         Potion bigPotion = new Potion(4, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
 
@@ -68,7 +70,7 @@ class Program
         Armor mageRobe = new Armor(8, "Mage Robe", "Less defense for a magic damage increase", 1.5, 30, 2, ArmorTypes.magic, 10);
 
         //Kreiranje igraca i pretplata na event
-        Player player = new Player(playerName, 100, 100, rustySword);
+        Player player = new Player(playerName, 100, 100, rustySword, noArmor);
         player.OnFightEvent += Console.WriteLine;
 
         player.PlayerInventory.Add(rustySword);
@@ -92,10 +94,12 @@ class Program
             PromptChoices.Inventory
         };
 
+
         //Glavna petlja
         foreach (Enemy enemy in enemies)
         {
             if (!player.IsAlive) break;
+            UI.DrawTopBar(player);
 
             enemy.OnFightEvent += Console.WriteLine;
             UI.Typewrite($"\n=== {enemy.Name} appears! HP: {enemy.CurrentHP} ===");
@@ -151,7 +155,7 @@ class Program
                 {
                     Console.WriteLine($"{enemy.Name} dropped no items.");
                 }
-                UI.Pause();
+                UI.Pause(player);
             }
 
 
@@ -159,6 +163,6 @@ class Program
             { Intermission(player, ref totalGold); }
         }
 
-        Console.WriteLine(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");
+        UI.Typewrite(player.IsAlive ? "\nVICTORY! All enemies defeated." : "\nGAME OVER.");
     }
 }

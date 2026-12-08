@@ -59,7 +59,7 @@ public class Armor : Item //for now its whole set at once
     public ArmorTypes ArmorType { get; }
     public int DamageBoost { get; }
 
-    public Armor(int id, string name, string desc, double weight, int value, int resistance, ArmorTypes armorType, int damageBoost)
+    public Armor(int id, string  name, string desc, double weight, int value, int resistance, ArmorTypes armorType, int damageBoost)
         : base(id, name, desc, weight, value)
     { 
         Resistance = resistance;

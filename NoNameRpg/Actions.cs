@@ -19,13 +19,10 @@ static class Actions
                 query += $"{i + 1}. {label}" + (i == choices.Count - 1 ? "" : " | ");
             }
             UI.MakeBox(query);
-            //Console.WriteLine(query);
             Console.Write("Choice: ");
 
             if (int.TryParse(Console.ReadLine(), out int input) && input >= 1 && input <= choices.Count)
-            {
-                return choices[input - 1];
-            }
+            { return choices[input - 1]; }
 
             Console.WriteLine("Invalid input, try again.");
         }
@@ -127,7 +124,7 @@ static class Actions
             counter++;
         }
 
-        Console.WriteLine("--- Armor ---");
+        Console.WriteLine("\n--- Armor ---");
         foreach (var item in armors)
         {
             string equippedTag = item == player.Armor ? " [Equipped]" : "";

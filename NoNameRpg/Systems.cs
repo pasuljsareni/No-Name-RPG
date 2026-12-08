@@ -36,7 +36,7 @@ public abstract class Entity : IDamageable
         int finalDamage = Math.Max(amount - armorProtection, 0);
         CurrentHP = Math.Max(CurrentHP - finalDamage, 0);
 
-        OnFightEvent?.Invoke($"{Name} takes {finalDamage} {damageType} damage!");
+        OnFightEvent?.Invoke($"\n{Name} takes {finalDamage} {damageType} damage!");
         if (!IsAlive) OnFightEvent?.Invoke($"\n{Name} has been defeated!");
     }
 

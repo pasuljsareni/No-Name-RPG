@@ -24,7 +24,7 @@ static class UI
         if (changeColor)
         {
             if (ratio >= 0.50) Console.ForegroundColor = ConsoleColor.Green;
-            else if (ratio >= 0.25) Console.ForegroundColor = ConsoleColor.Yellow;
+            else if (ratio >= 0.25) Console.ForegroundColor = ConsoleColor.DarkYellow;
             else Console.ForegroundColor = ConsoleColor.Red;
         }
 
@@ -34,22 +34,32 @@ static class UI
         return $"HP: [{bar}] {currentHP}/{maxHP}";
     }
 
-    public static void Pause()
+    public static void Pause(Player player)
     {
         Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine("\nPress any key to continue...\n");
         Console.ResetColor();
         Console.ReadKey();
         Console.Clear();
+        DrawTopBar(player);
     }
 
     public static void Typewrite(string text, int effectLength = 35)
     {
         for (int i = 0; i < text.Length; i++)
         {
+            if (Console.KeyAvailable)
+                effectLength = 0;
             Console.Write(text[i]);
             Thread.Sleep(effectLength);
         }
         Console.WriteLine();
+    }
+
+    public static void DrawTopBar(Player player)
+    {
+        MakeBox($"{player.Name} ({player.CurrentHP}/{player.MaxHP}) | Weapon: {player.EquippedWeapon.Name}" +
+            $" | Armor: {player.Armor.Name}" +
+            $" | Weight: {player.PlayerInventory.CurrentWeight()}/{player.PlayerInventory.MaxWeight} kg");
     }
 }
