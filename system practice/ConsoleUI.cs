@@ -33,4 +33,13 @@ static class UI
         string bar = new string('█', fullBlocks) + new string('░', numberOfBlocks - fullBlocks);
         return $"HP: [{bar}] {currentHP}/{maxHP}";
     }
+
+    public static void Pause()
+    {
+        Console.ForegroundColor = ConsoleColor.DarkGray;
+        Console.WriteLine("\nPress any key to continue...\n");
+        Console.ResetColor();
+        Console.ReadKey();
+        Console.Clear();
+    }
 }

@@ -41,7 +41,7 @@ class Program
                     break;
 
                 case PromptChoices.To_Battle:
-                    Console.Clear();
+                    UI.Pause();
                     Console.WriteLine("Heading back into battle...");
                     return;
             }
@@ -132,10 +132,8 @@ class Program
             //Kraj borbe i Loot
             if (!enemy.IsAlive)
             {
-                Console.Clear();
-
                 totalGold += enemy.GoldAward;
-                Console.WriteLine($"{enemy.Name} has been defeated!\nYou gained {enemy.GoldAward} gold! (Total: {totalGold})");
+                Console.WriteLine($"You gained {enemy.GoldAward} gold! (Total: {totalGold})");
                 
                 Item? loot = enemy.DropLoot();
                 if (loot != null)
@@ -153,7 +151,9 @@ class Program
                 {
                     Console.WriteLine($"{enemy.Name} dropped no items.");
                 }
+                UI.Pause();
             }
+
 
             if (player.IsAlive && enemy != enemies.Last())
             { Intermission(player, ref totalGold); }
