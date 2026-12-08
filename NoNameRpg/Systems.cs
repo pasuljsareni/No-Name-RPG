@@ -22,14 +22,14 @@ public abstract class Entity : IDamageable
         EquippedWeapon = equippedWeapon;
     }
 
-    public void TakeDamage(int amount, damageTypes damageType)
+    public void TakeDamage(int amount, DamageTypes damageType)
     {
         int armorProtection = 0;
 
-        if (Armor != null && damageType != damageTypes.poison)
+        if (Armor != null && damageType != DamageTypes.poison)
         {
-            if ((damageType == damageTypes.physical && Armor.ArmorType == ArmorTypes.physical) ||
-                (damageType == damageTypes.magic && Armor.ArmorType == ArmorTypes.magic))
+            if ((damageType == DamageTypes.physical && Armor.ArmorType == ArmorTypes.physical) ||
+                (damageType == DamageTypes.magic && Armor.ArmorType == ArmorTypes.magic))
             { armorProtection = Armor.Resistance; }
         }
 
@@ -44,7 +44,7 @@ public abstract class Entity : IDamageable
     {
         int damage = EquippedWeapon.BaseDamage;
 
-        if (EquippedWeapon.DamageType == damageTypes.magic && Armor?.ArmorType == ArmorTypes.magic)
+        if (EquippedWeapon.DamageType == DamageTypes.magic && Armor?.ArmorType == ArmorTypes.magic)
         { damage += Armor.DamageBoost; }
 
         bool isCrit = Random.Shared.NextDouble() < EquippedWeapon.CritChance;

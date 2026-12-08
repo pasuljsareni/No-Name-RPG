@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 
-public enum damageTypes
+public enum DamageTypes
 { physical, magic, poison }
 
 public enum ArmorTypes
@@ -13,15 +13,15 @@ public abstract class Item
 {
     public int Id { get; }
     public string Name { get; }
-    public string Desc { get; }
+    public string Description { get; }
     public double Weight { get; }
     public int Value { get; }
 
-    public Item(int id, string name, string desc, double weight, int value)
+    public Item(int id, string name, string description, double weight, int value)
     {
         Id = id;
         Name = name;
-        Desc = desc;
+        Description = description;
         Weight = weight;
         Value = value;
     }
@@ -30,12 +30,12 @@ public abstract class Item
 public class Weapon : Item
 {
     public int BaseDamage { get; }
-    public damageTypes DamageType { get; }
+    public DamageTypes DamageType { get; }
     public double CritChance { get; }
 
-    public Weapon(int id, string name, string desc, double weight, int value,
-        int baseDamage, damageTypes damageType, double critChance)
-        : base(id, name, desc, weight, value)
+    public Weapon(int id, string name, string description, double weight, int value,
+        int baseDamage, DamageTypes damageType, double critChance)
+        : base(id, name, description, weight, value)
     {
         BaseDamage = baseDamage;
         DamageType = damageType;
@@ -47,8 +47,8 @@ public class Potion : Item, IUsable
 {
     public int HealAmount { get; }
 
-    public Potion(int id, string name, string desc, double weight, int value, int healAmount)
-        : base(id, name, desc, weight, value)
+    public Potion(int id, string name, string description, double weight, int value, int healAmount)
+        : base(id, name, description, weight, value)
     { HealAmount = healAmount; }
 
     public void Use(Entity user, Entity meta) => user.Heal(HealAmount);
@@ -60,8 +60,8 @@ public class Armor : Item //for now its whole set at once
     public ArmorTypes ArmorType { get; }
     public int DamageBoost { get; }
 
-    public Armor(int id, string name, string desc, double weight, int value, int resistance, ArmorTypes armorType, int damageBoost)
-        : base(id, name, desc, weight, value)
+    public Armor(int id, string name, string description, double weight, int value, int resistance, ArmorTypes armorType, int damageBoost)
+        : base(id, name, description, weight, value)
     { 
         Resistance = resistance;
         ArmorType = armorType;
