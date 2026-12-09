@@ -56,7 +56,7 @@ class Program
 
         Console.WriteLine("\n");
 
-        //Kreiranje pocetnih predmeta
+        //Creating startig items
         Weapon rustySword = new Weapon(1, "Rusty Sword", "Old iron blade", 4.5, 15, 12, DamageTypes.physical, 0.15);
         Potion smallPotion = new Potion(3, "Health Potion", "Restores 30 HP", 0.5, 10, 30);
         Potion bigPotion = new Potion(4, "Greater Potion", "Restores 60 HP", 1.0, 25, 60);
@@ -69,7 +69,7 @@ class Program
         Armor mageRobe = new Armor(8, "Mage Robe", "Less defense for a magic damage increase", 1.5, 30, 2, ArmorTypes.magic, 10);
 
         //Creating player and subscribing to event
-        Player player = new Player(playerName, 100, 100, rustySword);
+        Player player = new Player(playerName, 100, rustySword);
         player.OnFightEvent += Console.WriteLine;
 
         player.PlayerInventory.Add(rustySword);
@@ -91,7 +91,7 @@ class Program
             PromptChoices.Inventory
         };
 
-        //Glavna petlja
+        //Main loop
         foreach (Enemy enemy in enemies)
         {
             if (!player.IsAlive) break;
