@@ -41,7 +41,7 @@ class Program
                     break;
 
                 case PromptChoices.To_Battle:
-                    UI.Pause(player);
+                    UI.Pause();
                     UI.Typewrite("Heading back into battle...");
                     return;
             }
@@ -75,6 +75,8 @@ class Program
         player.PlayerInventory.Add(rustySword);
         player.PlayerInventory.Add(smallPotion);
         player.PlayerInventory.Add(bigPotion);
+
+        UI.Init(player);
 
         //Enemy list
         List<Enemy> enemies = new List<Enemy>
@@ -116,15 +118,18 @@ class Program
                         break;
                     case PromptChoices.Drink_Potion:
                         if (!Actions.HandleDrinkPotion(player)) continue;
+                        UI.RefreshTopBar();
                         break;
                     case PromptChoices.Inventory:
                         Actions.HandleInventory(player);
+                        UI.RefreshTopBar();
                         continue;
                 }
 
                 if (enemy.IsAlive)
                 {
                     enemy.Attack(player);
+                    UI.RefreshTopBar();
                 }
             }
 
@@ -141,16 +146,18 @@ class Program
                     if (Console.ReadLine()?.ToLower() == "y")
                     {
                         if (player.PlayerInventory.Add(loot))
-                        { Console.WriteLine($"\nAdded {loot.Name} to inventory."); }
+                        { 
+                            Console.WriteLine($"\nAdded {loot.Name} to inventory."); }
                         else
                         { Console.WriteLine("Inventory is too heavy!"); }
+                        UI.RefreshTopBar();
                     }
                 }
                 else
                 {
                     Console.WriteLine($"{enemy.Name} dropped no items.");
                 }
-                UI.Pause(player);
+                UI.Pause();
             }
 
 

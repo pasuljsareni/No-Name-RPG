@@ -8,6 +8,45 @@ using static System.Net.Mime.MediaTypeNames;
 
 static class UI
 {
+    private static Player? _player;
+
+    public static void Init(Player player)
+    {
+        _player = player;
+        ClearScreen();
+    }
+
+    public static void ClearScreen()
+    {
+        Console.Clear();
+        RefreshTopBar();
+    }
+
+    public static void RefreshTopBar()
+    {
+        if (_player == null) return;
+
+        var (savedLeft, savedTop) = Console.GetCursorPosition();
+        int topRow = Console.WindowTop;
+
+        string text = $"{_player.Name} ({_player.CurrentHP}/{_player.MaxHP}) | Weapon: {_player.EquippedWeapon.Name}" +
+                      $" | Armor: {_player.Armor?.Name ?? "None"}" +
+                      $" | Weight: {_player.PlayerInventory.CurrentWeight()}/{_player.PlayerInventory.MaxWeight} kg";
+
+        string border = new string('─', text.Length + 2);
+        int width = Console.WindowWidth;
+
+        Console.SetCursorPosition(0, topRow);
+        Console.Write($"┌{border}┐".PadRight(width));
+        Console.SetCursorPosition(0, topRow + 1);
+        Console.Write($"│ {text} │".PadRight(width));
+        Console.SetCursorPosition(0, topRow + 2);
+        Console.Write($"└{border}┘".PadRight(width));
+
+        int safeTop = Math.Max(savedTop, topRow + 4);
+        Console.SetCursorPosition(savedLeft, safeTop);
+    }
+
     public static void MakeBox(string text)
     {
         string border = new string('─', text.Length + 2);
@@ -34,14 +73,13 @@ static class UI
         return $"HP: [{bar}] {currentHP}/{maxHP}";
     }
 
-    public static void Pause(Player player)
+    public static void Pause()
     {
         Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine("\nPress any key to continue...\n");
         Console.ResetColor();
-        Console.ReadKey();
-        Console.Clear();
-        DrawTopBar(player);
+        Console.ReadKey(true);
+        ClearScreen();
     }
 
     public static void Typewrite(string text, int effectLength = 35)
