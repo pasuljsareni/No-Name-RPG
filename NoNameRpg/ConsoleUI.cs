@@ -59,7 +59,7 @@ static class UI
     public static void DrawTopBar(Player player)
     {
         MakeBox($"{player.Name} ({player.CurrentHP}/{player.MaxHP}) | Weapon: {player.EquippedWeapon.Name}" +
-            $" | Armor: {player.Armor.Name}" +
+            $" | Armor: {player.Armor?.Name ?? "None"} " +
             $" | Weight: {player.PlayerInventory.CurrentWeight()}/{player.PlayerInventory.MaxWeight} kg");
     }
 }

@@ -42,7 +42,7 @@ class Program
 
                 case PromptChoices.To_Battle:
                     UI.Pause(player);
-                    Console.WriteLine("Heading back into battle...");
+                    UI.Typewrite("Heading back into battle...");
                     return;
             }
         }
@@ -95,7 +95,6 @@ class Program
         foreach (Enemy enemy in enemies)
         {
             if (!player.IsAlive) break;
-            UI.DrawTopBar(player);
 
             enemy.OnFightEvent += Console.WriteLine;
             UI.Typewrite($"\n=== {enemy.Name} appears! HP: {enemy.CurrentHP} ===");
